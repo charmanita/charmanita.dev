@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	let copied = $state('');
 
 	const types: Record<string, string[]> = {
 		image: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'],
@@ -18,8 +17,12 @@
 	};
 
 	const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
+	const viewUrl = (file: string) => `/view?file=${encodeURIComponent(file)}`;
+
+	let copied = $state('');
+
 	async function share(file: string) {
-		const url = new URL(`/files/${enc(file)}`, location.origin).href;
+		const url = new URL(viewUrl(file), location.origin).href;
 		try {
 			if (navigator.share) {
 				await navigator.share({ title: file, url });
@@ -35,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>files - charmanita.dev</title>
+	<title>files</title>
 </svelte:head>
 
 <main class="aero-glass panel">
@@ -45,7 +48,7 @@
 		{#each data.files as file}
 			{@const type = getType(file)}
 			<li class="row">
-				<a class="aero-pill file" href="/files/{enc(file)}">
+				<a class="aero-pill file" href={viewUrl(file)}>
 					<span class="badge {type}">{type}</span>
 					<span class="name">{file}</span>
 				</a>
@@ -90,7 +93,7 @@
 								<circle cx="18" cy="5" r="3" />
 								<circle cx="6" cy="12" r="3" />
 								<circle cx="18" cy="19" r="3" />
-								<path d="m8.6 10.5 6.8-4M8.6 13.500l6.8 4" />
+								<path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
 							{/if}
 						</svg>
 					</button>
@@ -120,7 +123,15 @@
 		gap: 0.6rem;
 	}
 
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
 	.file {
+		flex: 1;
+		min-width: 0;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
@@ -162,16 +173,6 @@
 	}
 	.archive {
 		--c: #ffb587;
-	}
-	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.row .file {
-		flex: 1;
-		min-width: 0;
 	}
 
 	.actions {
