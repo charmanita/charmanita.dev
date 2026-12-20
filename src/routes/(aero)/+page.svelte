@@ -110,9 +110,6 @@
 
 		{#if presence}
 			<div class="bubble">
-				<div class="bubble-pfp">
-					<img src={avatarUrl} alt="Charmanita Discord avatar" />
-				</div>
 				<div class="bubble-status">
 					<span class="discord-user">
 						{presence?.discord_user?.global_name}
@@ -293,19 +290,6 @@
 	.bubble-activity {
 		opacity: 0.8;
 		font-size: 0.72rem;
-	}
-	.bubble-pfp {
-		position: static;
-		display: flex;
-		justify-content: center;
-		margin-bottom: 6px;
-	}
-
-	.bubble-pfp img {
-		width: 48px;
-		height: 48px;
-		border-radius: 50%;
-		object-fit: cover;
 	}
 	.content {
 		display: flex;
