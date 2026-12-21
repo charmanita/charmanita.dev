@@ -298,6 +298,13 @@
 		gap: 0.35rem;
 	}
 
+<<<<<<< HEAD
+=======
+	.bubble-activity {
+		opacity: 0.8;
+		font-size: 0.72rem;
+	}
+>>>>>>> b4daf949e87830ae610923c336381780ce13d23e
 	.content {
 		display: flex;
 		flex-direction: column;
