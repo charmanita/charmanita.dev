@@ -37,11 +37,17 @@
 		offline: 'Offline'
 	};
 
-	$: activity =
-		presence?.activities?.find((a: any) => a.type === 2) ??
-		presence?.activities?.find((a: any) => a.type === 0);
-	$: activityImage = activity ? getActivityImage(activity) : null;
-	$: customStatus = presence?.activities?.find((a: any) => a.type === 4);
+	// Apps that report as "Playing" (type 0) but are really music.
+	// Check the names in the console and adjust to match what PreMiD / Apple Music report.
+	const musicApps = ['spotify', 'apple music', 'soundcloud', 'cider', 'youtube music'];
+	const isMusic = (a: any) => a.type === 2 || musicApps.includes(a.name?.toLowerCase());
+
+	$: allActivities = presence?.activities ?? [];
+	$: music = allActivities.filter((a: any) => a.type !== 4 && isMusic(a));
+	$: game = allActivities.find((a: any) => a.type === 0 && !isMusic(a));
+	$: activities = [...music, ...(game ? [game] : [])];
+
+	$: customStatus = allActivities.find((a: any) => a.type === 4);
 	$: emojiUrl = customStatus?.emoji?.id
 		? `https://cdn.discordapp.com/emojis/${customStatus.emoji.id}.${customStatus.emoji.animated ? 'gif' : 'png'}?size=32`
 		: null;
@@ -54,9 +60,12 @@
 			: `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(presence.discord_user.id) % 6n)}.png`
 		: null;
 
-	$: start = activity?.timestamps?.start;
-	$: end = activity?.timestamps?.end;
-	$: elapsed = start ? Math.max(0, Math.min(now, end ?? now) - start) : 0;
+	// _now is passed from the template so Svelte re-runs this on every tick
+	function elapsedFor(a: any, _now: number): number {
+		const s = a.timestamps?.start;
+		const e = a.timestamps?.end;
+		return s ? Math.max(0, Math.min(_now, e ?? _now) - s) : 0;
+	}
 
 	function formatTime(ms: number): string {
 		const total = Math.floor(ms / 1000);
@@ -65,6 +74,7 @@
 		const s = String(total % 60).padStart(2, '0');
 		return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 	}
+
 	function getActivityImage(activity: any): string | null {
 		const img = activity.assets?.large_image;
 		if (!img) return null;
@@ -110,16 +120,12 @@
 
 		{#if presence}
 			<div class="bubble">
-				<div class="bubble-pfp">
-					<img src={avatarUrl} alt="Charmanita Discord avatar" />
-				</div>
 				<div class="bubble-status">
 					<span class="discord-user">
 						{presence?.discord_user?.global_name}
-						<a href="https://discord.com/users/485957450009149451"
-							>@{presence?.discord_user?.username ?? 'charmanita'}</a
-						></span
-					>
+						<a href="https://discord.com/users/485957450009149451"></a>
+						@{presence?.discord_user?.username ?? 'charmanita'}
+					</span>
 				</div>
 				<div class="bubble-status">
 					<span class="discord-dot {status}"></span>
@@ -137,31 +143,32 @@
 					</div>
 				{/if}
 
-				{#if activity}
+				{#each activities as a}
+					{@const art = getActivityImage(a)}
+					{@const s = a.timestamps?.start}
+					{@const e = a.timestamps?.end}
+					{@const el = elapsedFor(a, now)}
 					<div class="bubble-activity">
-						{#if activityImage}
-							<img class="activity-art" src={activityImage} alt="" />
+						{#if art}
+							<img class="activity-art" src={art} alt="" />
 						{/if}
 						<div class="activity-text">
-							<span>{activity.name}</span>
-							{#if activity.details}<span>{activity.details}</span>{/if}
-							{#if activity.state}<span>{activity.state}</span>{/if}
-							{#if start}
+							<span>{a.name}</span>
+							{#if a.details}<span>{a.details}</span>{/if}
+							{#if a.state}<span>{a.state}</span>{/if}
+							{#if s}
 								<span class="activity-time">
-									{formatTime(elapsed)}{end ? ` / ${formatTime(end - start)}` : ' elapsed'}
+									{formatTime(el)}{e ? ` / ${formatTime(e - s)}` : ' elapsed'}
 								</span>
 							{/if}
-							{#if start && end > start}
+							{#if s && e > s}
 								<div class="progress-bar">
-									<div
-										class="progress-fill"
-										style="width: {(elapsed / (end - start)) * 100}%"
-									></div>
+									<div class="progress-fill" style="width: {(el / (e - s)) * 100}%"></div>
 								</div>
 							{/if}
 						</div>
 					</div>
-				{/if}
+				{/each}
 			</div>
 		{/if}
 		<nav class="pills">
@@ -273,9 +280,10 @@
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		margin-top: 0.2rem;
+		margin-top: 0.4rem;
 		text-align: left;
 		font-size: 0.72rem;
+		opacity: 0.8;
 	}
 
 	.bubble-status {
@@ -290,23 +298,6 @@
 		gap: 0.35rem;
 	}
 
-	.bubble-activity {
-		opacity: 0.8;
-		font-size: 0.72rem;
-	}
-	.bubble-pfp {
-		position: static;
-		display: flex;
-		justify-content: center;
-		margin-bottom: 6px;
-	}
-
-	.bubble-pfp img {
-		width: 48px;
-		height: 48px;
-		border-radius: 50%;
-		object-fit: cover;
-	}
 	.content {
 		display: flex;
 		flex-direction: column;
