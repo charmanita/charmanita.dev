@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
+	import Pill from '$lib/components/Pill.svelte';
 	let { data }: PageProps = $props();
 
 	const types: Record<string, string[]> = {
@@ -43,6 +44,7 @@
 
 <main class="aero-glass panel">
 	<h1 class="aero-heading">files<span class="dot">.</span></h1>
+	<Pill href="/">← charmanita.dev</Pill>
 
 	<ul>
 		{#each data.files as file}
