@@ -3,7 +3,7 @@
 
 <style>
 	h1 {
-		color: white;
+		color: black;
 		font-size: 50px;
 	}
 	p {
