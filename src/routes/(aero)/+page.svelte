@@ -2,6 +2,7 @@
 	import GlassPanel from '$lib/components/GlassPanel.svelte';
 	import Pill from '$lib/components/Pill.svelte';
 	import MiiSitter from '$lib/components/MiiSitter.svelte';
+	import Clock from '$lib/components/Clock.svelte';
 	import { onMount, onDestroy } from 'svelte';
 
 	let presence: any = null;
@@ -117,6 +118,7 @@
 				</div>
 			</div>
 		</div>
+		<Pill><Clock /></Pill>
 
 		{#if presence}
 			<div class="bubble">
