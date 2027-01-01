@@ -43,9 +43,6 @@
 			<Pill href="https://tiktok.com/@h.ntrr">TikTok</Pill>
 		</nav>
 	</GlassPanel>
-	<footer>
-		<div class="aero-pill footer-glass">© 2026 Hunter Roberson · charmanita.dev</div>
-	</footer>
 </main>
 
 <style>

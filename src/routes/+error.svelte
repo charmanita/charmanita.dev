@@ -40,8 +40,6 @@
 			<a href="/" class="aero-back">← charmanita.dev</a>
 		</div>
 	</div>
-
-	<footer>© 2026 Hunter Roberson · charmanita.dev</footer>
 </div>
 
 <style>
@@ -186,14 +184,5 @@
 			0 3px 6px rgba(6, 30, 60, 0.25),
 			0 0 0 3px rgba(111, 168, 224, 0.35),
 			0 1px 0 rgba(255, 255, 255, 0.8) inset;
-	}
-
-	footer {
-		font-family: var(--mono, monospace);
-		font-size: 0.75rem;
-		color: rgba(255, 255, 255, 0.85);
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-		letter-spacing: 0.05em;
-		text-align: center;
 	}
 </style>

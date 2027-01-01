@@ -158,7 +158,6 @@
 		<p class="text-[#ff4444] font-mono">score: {score}</p>
 	{/if}
 </div>
-<footer>© 2026 Hunter Roberson · charmanita.dev</footer>
 
 <style>
 	.banner {
