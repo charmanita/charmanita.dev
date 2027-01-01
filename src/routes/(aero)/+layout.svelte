@@ -25,7 +25,9 @@
 	<slot />
 
 	<footer>
-		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
+		<div class="aero-pill footer-glass">
+			© {new Date().getFullYear()} Hunter Roberson · charmanita.dev
+		</div>
 	</footer>
 </div>
 

@@ -8,7 +8,7 @@
 {@render children()}
 
 {#if !isAero}
-	<footer>© 2027 Hunter Roberson · charmanita.dev</footer>
+	<footer>© {new Date().getFullYear()} Hunter Roberson · charmanita.dev</footer>
 {/if}
 
 <style>
