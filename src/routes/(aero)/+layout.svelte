@@ -1,6 +1,13 @@
 <script>
 	import './app.css';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import { getHoliday } from '$lib/holiday';
+	import '$lib/holiday.css';
+
+	$effect(() => {
+		const holiday = getHoliday();
+		if (holiday) document.documentElement.dataset.holiday = holiday;
+	});
 </script>
 
 <svelte:head>

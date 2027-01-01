@@ -1,8 +1,15 @@
 <script>
 	import { page } from '$app/state';
+	import { getHoliday } from '$lib/holiday';
+	import '$lib/holiday.css';
 
 	let { children } = $props();
 	let isAero = $derived(page.route.id?.startsWith('/(aero)'));
+
+	$effect(() => {
+		const holiday = getHoliday();
+		if (holiday) document.documentElement.dataset.holiday = holiday;
+	});
 </script>
 
 {@render children()}

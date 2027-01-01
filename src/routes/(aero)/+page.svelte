@@ -3,15 +3,19 @@
 	import Pill from '$lib/components/Pill.svelte';
 	import MiiSitter from '$lib/components/MiiSitter.svelte';
 	import Clock from '$lib/components/Clock.svelte';
+	import { getHoliday } from '$lib/holiday';
 	import { onMount, onDestroy } from 'svelte';
+	import HolidayMessage from '$lib/components/HolidayMessage.svelte';
 
 	let presence: any = null;
 	let ws: WebSocket;
 	let heartbeat: ReturnType<typeof setInterval>;
 	let tick: ReturnType<typeof setInterval>;
 	let now = Date.now();
+	let holiday: ReturnType<typeof getHoliday> = null;
 
 	onMount(() => {
+		holiday = getHoliday();
 		tick = setInterval(() => (now = Date.now()), 1000);
 
 		ws = new WebSocket('wss://api.lanyard.rest/socket');
@@ -172,6 +176,9 @@
 					</div>
 				{/each}
 			</div>
+		{/if}
+		{#if holiday}
+			<HolidayMessage name={holiday} />
 		{/if}
 		<nav class="pills">
 			<Pill href="/about">About</Pill>
