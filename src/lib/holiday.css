@@ -1,0 +1,16 @@
+html[data-holiday='newyear']      { --aero-aqua: #ffd45e; --aero-aqua-deep: #d4a017; --heading: #ffd45e; --sky: linear-gradient(#0b1030, #3b2a6b); }
+html[data-holiday='birthday']     { --aero-aqua: #ff6fb5; --aero-aqua-deep: #d93d8c; --heading: #ffd1ea; --sky: linear-gradient(#5b2a86, #e0619f); }
+html[data-holiday='halloween']    { --aero-aqua: #ff8c1a; --aero-aqua-deep: #d96b00; --heading: #ff9d2e; --sky: linear-gradient(#1a0b2e, #5a2400); }
+html[data-holiday='thanksgiving'] { --aero-aqua: #e0a13a; --aero-aqua-deep: #a8641c; --heading: #ffd27a; --sky: linear-gradient(#4a2412, #b5651d); }
+html[data-holiday='christmas']    { --aero-aqua: #ff5c5c; --aero-aqua-deep: #c62828; --heading: #ff8a80; --sky: linear-gradient(#0b2e1f, #14553a); }
+
+html[data-holiday] .aero-sky {
+	background: var(--sky);
+}
+
+html[data-holiday] .aero-heading,
+html[data-holiday] .aero-heading a {
+	color: var(--heading);
+	-webkit-text-fill-color: var(--heading);
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
