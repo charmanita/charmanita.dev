@@ -121,16 +121,12 @@
 			</a>
 		</div>
 	</GlassPanel>
-
-	<footer>
-		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
-	</footer>
 </main>
 
 <style>
 	main {
 		position: relative;
-		min-height: 100vh;
+		flex: 1;
 		max-width: 800px;
 		margin: 0 auto;
 		padding: 4rem 2rem 6rem;
@@ -140,6 +136,7 @@
 		gap: 2rem;
 		opacity: 0;
 		animation: fadeIn 0.6s ease forwards 0.1s;
+		width: 100%;
 	}
 
 	.back-row {
@@ -250,15 +247,6 @@
 		font-size: 1rem;
 		width: 1.25rem;
 		text-align: center;
-	}
-
-	footer {
-		margin-top: 1rem;
-	}
-
-	.footer-glass {
-		font-size: 0.7rem;
-		letter-spacing: 0.04em;
 	}
 
 	@media (max-width: 600px) {

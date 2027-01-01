@@ -23,12 +23,19 @@
 
 <div class="aero-page">
 	<slot />
+
+	<footer>
+		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
+	</footer>
 </div>
 
 <style>
 	.aero-page {
 		position: relative;
 		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
 	}
 
 	.b0 {
@@ -128,5 +135,15 @@
 		height: 22px;
 		animation-duration: 17.5s;
 		animation-delay: 4.5s;
+	}
+	footer {
+		margin-top: auto;
+		display: flex;
+		justify-content: center;
+		padding-bottom: 1.25rem;
+	}
+	.footer-glass {
+		font-size: 0.7rem;
+		letter-spacing: 0.04em;
 	}
 </style>

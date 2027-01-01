@@ -218,16 +218,13 @@
 		<p class="subtitle">old site layouts live in the archive ↓</p>
 		<Pill href="/archive" ghost>archive</Pill>
 	</GlassPanel>
-	<footer>
-		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
-	</footer>
 </main>
 
 <style>
 	main {
 		position: relative;
 		width: 100%;
-		min-height: 100vh;
+		flex: 1;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -417,19 +414,5 @@
 	}
 	.avatar:hover {
 		transform: scale(1.06);
-	}
-	footer {
-		position: absolute;
-		bottom: 1.25rem;
-		left: 0;
-		width: 100%;
-		display: flex;
-		justify-content: center;
-		z-index: 2;
-	}
-
-	.footer-glass {
-		font-size: 0.7rem;
-		letter-spacing: 0.04em;
 	}
 </style>

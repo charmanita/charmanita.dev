@@ -93,9 +93,6 @@
 			</div>
 		{/if}
 	</div>
-	<footer>
-		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
-	</footer>
 </main>
 
 <style>
@@ -252,29 +249,5 @@
 		font-size: 0.75rem;
 		color: var(--aero-ink-soft);
 		letter-spacing: 0.1em;
-	}
-	footer {
-		position: absolute;
-		bottom: 1.25rem;
-		left: 0;
-		width: 100%;
-		display: flex;
-		justify-content: center;
-		z-index: 2;
-	}
-
-	.footer-glass {
-		font-size: 0.7rem;
-		letter-spacing: 0.04em;
-	}
-	@keyframes fadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(6px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
 	}
 </style>
