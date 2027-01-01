@@ -219,7 +219,7 @@
 		<Pill href="/archive" ghost>archive</Pill>
 	</GlassPanel>
 	<footer>
-		<div class="aero-pill footer-glass">© 2026 Hunter Roberson · charmanita.dev</div>
+		<div class="aero-pill footer-glass">© 2027 Hunter Roberson · charmanita.dev</div>
 	</footer>
 </main>
 
